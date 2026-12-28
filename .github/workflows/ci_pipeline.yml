@@ -29,5 +29,11 @@ jobs:
         python src/data/features.py
 
     - name: Ejecutar Entrenamiento LSTM y Registro en MLflow
+      env:
+        MLFLOW_ALLOW_FILE_STORE: "true"
       run: |
         python src/models/train_lstm.py
+
+    - name: Validar la ejecucion de la API
+      run: |
+        python -c "from src.models.predict_api import app; print('API de FastAPI cargada correctamente en CI/CD')"
